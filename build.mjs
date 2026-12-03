@@ -18,7 +18,7 @@ const SITE_DIR = path.join(OUT_DIR, 'site');
 const SITE_ONE_FILE = 'jinggeomdari-offline.html';
 
 // 고등 수학 단원 이름 (표지 카드 제목). 여기에 없는 번호는 파일 이름에서 가져온다.
-const NAMES = { 1: '다항식', 2: '방정식과 부등식', 3: '경우의 수', 4: '도형의 방정식 (1)', 5: '도형의 방정식 (2)', 6: '행렬' };
+const NAMES = { 1: '다항식', 2: '방정식과 부등식', 3: '경우의 수', 4: '행렬', 5: '평면좌표와 직선의 방정식', 6: '원의 방정식과 도형의 방정식' };
 
 const warnings = [], errors = [];
 const warn = (msg) => warnings.push(msg);
@@ -43,7 +43,7 @@ for (const ent of readdirSync(SRC_DIR, { withFileTypes: true })) {
   const m = /^(\d+)\s*단원.*\.html?$/i.exec(file.normalize('NFC'));
   if (!m || !ent.isFile()) {
     warn(`쓰지 않은 파일: ${file} — ` + (ent.isDirectory() ? '폴더 안의 파일은 쓰지 않아요. 파일을 units 폴더 바로 안에 올려 주세요'
-      : /\.html?$/i.test(file) ? '이름이 "번호+단원"으로 시작해야 해요 (예: 4단원_도형의 방정식.html)'
+      : /\.html?$/i.test(file) ? '이름이 "번호+단원"으로 시작해야 해요 (예: 4단원_행렬.html)'
       : 'HTML 파일만 쓸 수 있어요'));
     continue;
   }
